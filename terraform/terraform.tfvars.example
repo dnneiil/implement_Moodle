@@ -7,3 +7,7 @@ ssh_allowed_cidr = "0.0.0.0/0"
 db_name     = "moodle"
 db_username = "moodle"
 db_password = "SUBSTITUA_POR_SENHA_SEGURA"
+
+# key_name    = "meu-key-pair"   # opcional: nome do key pair EC2 para SSH
+repo_url    = "https://github.com/dnneiil/implement_Moodle.git"
+repo_branch = "main"

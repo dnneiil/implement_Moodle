@@ -34,3 +34,21 @@ variable "db_password" {
   type        = string
   sensitive   = true
 }
+
+variable "key_name" {
+  description = "Nome do key pair EC2 para acesso SSH (opcional)"
+  type        = string
+  default     = null
+}
+
+variable "repo_url" {
+  description = "URL do repositório Git com o código da aplicação"
+  type        = string
+  default     = "https://github.com/dnneiil/implement_Moodle.git"
+}
+
+variable "repo_branch" {
+  description = "Branch do repositório a ser clonado"
+  type        = string
+  default     = "main"
+}
