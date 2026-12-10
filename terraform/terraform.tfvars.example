@@ -2,7 +2,7 @@
 
 project_name     = "moodle"
 vpc_cidr         = "10.0.0.0/16"
-ssh_allowed_cidr = "0.0.0.0/0"
+ssh_allowed_cidr = "SEU_IP/32"
 
 db_name     = "moodle"
 db_username = "moodle"
