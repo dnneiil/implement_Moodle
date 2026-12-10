@@ -5,6 +5,97 @@ Este repositório é um **template educacional** para um desafio que combina con
 → **[Leia o desafio completo](CHALLENGE.md)**
 
 
+## Como executar esta solução
+
+### Pré-requisitos
+
+- Docker Engine 24+
+- Terraform 1.5+
+- AWS CLI 2.x
+- Git
+- Python 3.8+
+- Conta no AWS Academy Learner Lab
+
+### Ambiente local
+
+> **Aviso de segurança:** nunca use as senhas de exemplo do `.env.example` em nenhum ambiente real.
+
+```bash
+cd docker
+cp .env.example .env
+# Edite .env e substitua POSTGRES_PASSWORD, MOODLE_PASSWORD e demais senhas por valores próprios
+docker compose up -d
+docker compose ps
+# Acesse http://localhost:8080
+```
+
+### Credenciais AWS
+
+1. Inicie a sessão no AWS Academy Learner Lab.
+2. Clique em **AWS Details > AWS CLI** e copie o bloco de credenciais para `~/.aws/credentials`.
+3. Confirme que a região está configurada como `us-east-1`.
+4. Teste a autenticação:
+
+```bash
+aws sts get-caller-identity
+```
+
+> As credenciais expiram em aproximadamente 4 horas; repita os passos acima a cada nova sessão.
+
+### Terraform
+
+```bash
+cd terraform
+cp terraform.tfvars.example terraform.tfvars
+# Preencha ssh_allowed_cidr com seu IP no formato x.x.x.x/32
+# Preencha db_password (somente letras e números)
+terraform init
+terraform fmt -check -recursive
+terraform validate
+terraform plan
+terraform apply
+```
+
+Para evitar consumo desnecessário de créditos, destrua os recursos após o uso:
+
+```bash
+terraform destroy
+```
+
+### URL do Moodle
+
+```bash
+terraform output moodle_url
+```
+
+Aguarde entre 5 e 10 minutos após o `terraform apply` para o `user_data` concluir a instalação do Moodle na EC2.
+
+### CI/CD
+
+O workflow `terraform-plan.yml` executa automaticamente em toda Pull Request aberta para `main` e posta o resultado do `plan` como comentário na PR. Configure os seguintes secrets no repositório GitHub:
+
+| Secret | Descrição |
+|---|---|
+| `AWS_ACCESS_KEY_ID` | Chave de acesso temporária do Learner Lab |
+| `AWS_SECRET_ACCESS_KEY` | Chave secreta temporária do Learner Lab |
+| `AWS_SESSION_TOKEN` | Token de sessão do Learner Lab |
+| `DB_PASSWORD` | Senha do banco de dados (somente letras e números) |
+| `SSH_ALLOWED_CIDR` | Seu IP no formato x.x.x.x/32 |
+
+### Testes
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install pytest hypothesis pyyaml
+cd tests && ../.venv/bin/pytest -v
+```
+
+### Documentação
+
+- Desenho de arquitetura: [`docs/architecture-design.md`](docs/architecture-design.md)
+- Screenshots da solução: [`screenshots/`](screenshots/)
+
+
 ## Pré-requisitos
 
 Antes de começar, verifique se você tem as seguintes ferramentas instaladas e configuradas:

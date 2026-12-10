@@ -1,0 +1,27 @@
+# TODO: compose para ambiente AWS — apenas serviço moodle (banco é RDS externo)
+
+services:
+  moodle:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    env_file:
+      - .env
+    environment:
+      MOODLE_DATABASE_TYPE: pgsql
+      MOODLE_DATABASE_HOST: ${MOODLE_DATABASE_HOST}
+      MOODLE_DATABASE_PORT_NUMBER: ${MOODLE_DATABASE_PORT_NUMBER}
+      MOODLE_DATABASE_NAME: ${MOODLE_DATABASE_NAME}
+      MOODLE_DATABASE_USER: ${MOODLE_DATABASE_USER}
+      MOODLE_DATABASE_PASSWORD: ${MOODLE_DATABASE_PASSWORD}
+      MOODLE_SITE_NAME: ${MOODLE_SITE_NAME}
+    volumes:
+      - moodle_data:/var/www/html
+      - moodle_www:/var/moodledata
+    restart: unless-stopped
+
+volumes:
+  moodle_data:
+  moodle_www:

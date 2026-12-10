@@ -1,0 +1,41 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Criar `terraform/modules/networking/variables.tf` com `project_name`, `vpc_cidr`, `ssh_allowed_cidr` (sem default).": [
+      {
+        "executionId": "3648bd2f-b713-471d-820b-258c1b09cece",
+        "chatSessionId": "sess_cb7a11ce-421c-4fc9-b667-d22c12bcd9f3",
+        "timestamp": 1796866386812
+      },
+      {
+        "executionId": "3648bd2f-b713-471d-820b-258c1b09cece",
+        "chatSessionId": "sess_cb7a11ce-421c-4fc9-b667-d22c12bcd9f3",
+        "timestamp": 1796866440414
+      }
+    ],
+    "2. Criar `terraform/modules/networking/main.tf` com VPC, 4 subnets, IGW, route table pública + associações, sg-app e sg-db.": [
+      {
+        "executionId": "caf9e2a1-da25-4e78-b48e-eb61a7c72acd",
+        "chatSessionId": "sess_7a2d14d8-025a-484f-8d18-80ecdda54549",
+        "timestamp": 1796866467578
+      },
+      {
+        "executionId": "caf9e2a1-da25-4e78-b48e-eb61a7c72acd",
+        "chatSessionId": "sess_7a2d14d8-025a-484f-8d18-80ecdda54549",
+        "timestamp": 1796866520706
+      }
+    ],
+    "3. Criar `terraform/modules/networking/outputs.tf` com `vpc_id`, `public_subnet_ids`, `private_subnet_ids`, `sg_app_id`, `sg_db_id`.": [
+      {
+        "executionId": "b958bbc2-42d8-4544-acca-ad721a988e76",
+        "chatSessionId": "sess_fcd5d862-8917-4ef7-9125-ac1b2714bbc5",
+        "timestamp": 1796866551156
+      },
+      {
+        "executionId": "b958bbc2-42d8-4544-acca-ad721a988e76",
+        "chatSessionId": "sess_fcd5d862-8917-4ef7-9125-ac1b2714bbc5",
+        "timestamp": 1796866571390
+      }
+    ]
+  }
+}
