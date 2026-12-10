@@ -168,3 +168,4 @@ vite.config.ts.timestamp-*
 .terraform/
 *.tfstate
 *.tfstate.backup
+.venv/
