@@ -1,0 +1,9 @@
+# TODO: copie este arquivo para terraform.tfvars e preencha os valores reais
+
+project_name     = "moodle"
+vpc_cidr         = "10.0.0.0/16"
+ssh_allowed_cidr = "0.0.0.0/0"
+
+db_name     = "moodle"
+db_username = "moodle"
+db_password = "SUBSTITUA_POR_SENHA_SEGURA"
