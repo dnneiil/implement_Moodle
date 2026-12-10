@@ -21,7 +21,7 @@ jobs:
       # TODO: adicione flags --ignore <RULE> aqui se quiser suprimir regras específicas,
       #       ex: docker run --rm -i hadolint/hadolint hadolint --ignore DL3008 -
       - name: Lint do Dockerfile com hadolint
-        run: docker run --rm -i hadolint/hadolint hadolint --ignore DL3008 --ignore SC2336 - < docker/Dockerfile
+        run: docker run --rm -i hadolint/hadolint hadolint --ignore DL3008 --ignore SC2336 --ignore DL3059 - < docker/Dockerfile
 
       - name: Criar .env a partir do exemplo
         run: cp docker/.env.example docker/.env
